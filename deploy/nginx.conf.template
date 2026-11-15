@@ -1,0 +1,33 @@
+server {
+    listen 8080;
+    root /usr/share/nginx/html;
+
+    add_header X-Content-Type-Options nosniff always;
+    add_header Referrer-Policy no-referrer always;
+    add_header X-Frame-Options DENY always;
+
+    # Интерфейс и API на одном адресе: браузеру не нужен CORS.
+    location /api/ {
+        proxy_pass ${PIER_API_URL};
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    # Настройки создаются при запуске контейнера и не должны оставаться в кэше.
+    location = /config.js {
+        add_header Cache-Control "no-store" always;
+    }
+
+    # Файлы сборки имеют хэш в имени: их можно хранить долго.
+    location /assets/ {
+        add_header Cache-Control "public, max-age=31536000, immutable" always;
+        try_files $uri =404;
+    }
+
+    # Адреса страниц обрабатывает само приложение.
+    location / {
+        add_header Cache-Control "no-cache" always;
+        try_files $uri /index.html;
+    }
+}
