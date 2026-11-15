@@ -58,7 +58,9 @@ export function ClustersPage() {
               {clusters.data.items.map((cluster) => (
                 <tr key={cluster.id}>
                   <td>
-                    <strong>{cluster.name}</strong>
+                    <Link to={`/clusters/${cluster.id}`}>
+                      <strong>{cluster.name}</strong>
+                    </Link>
                     <div className="muted small">{cluster.provider}</div>
                   </td>
                   <td>
