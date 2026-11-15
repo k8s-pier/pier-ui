@@ -85,5 +85,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     () => user?.access_token ?? null,
     () => void manager.removeUser(),
   )
+  // Пока вход не разобран, дочерние компоненты не показываются: маршрутизатор должен
+  // стартовать уже с адреса, на который пользователь шёл до входа, а не с /callback.
+  if (status === 'loading') return <p className="center muted">Загрузка…</p>
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }

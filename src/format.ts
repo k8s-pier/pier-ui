@@ -89,7 +89,37 @@ export function availableActions(phase: string): ClusterAction[] {
   }
 }
 
+const EVENTS: Record<string, string> = {
+  created: 'создан',
+  scaled: 'изменено число узлов',
+  suspended: 'усыплён',
+  resumed: 'разбужен',
+  deleted: 'удалён',
+}
+
+export function eventLabel(type: string): string {
+  return EVENTS[type] ?? type
+}
+
+const REASONS: Record<string, string> = {
+  user: 'пользователь',
+  schedule: 'расписание сна',
+  ttl: 'срок жизни',
+  create_failed: 'создание не удалось',
+}
+
+export function reasonLabel(reason: string): string {
+  return REASONS[reason] ?? reason
+}
+
 /** Срок жизни в сутках в виде длительности ISO 8601. */
 export function ttlDuration(days: number): string {
   return `P${days}D`
+}
+
+/** Первый день месяца и первый день следующего в виде ГГГГ-ММ-ДД. */
+export function monthBounds(month: string): { from: string; to: string } {
+  const [year, index] = month.split('-').map(Number)
+  const next = index === 12 ? `${year + 1}-01` : `${year}-${String(index + 1).padStart(2, '0')}`
+  return { from: `${month}-01`, to: `${next}-01` }
 }

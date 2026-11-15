@@ -40,6 +40,7 @@ export function Layout() {
         <nav>
           <NavLink to="/clusters">Кластеры</NavLink>
           <NavLink to="/quota">Квота</NavLink>
+          <NavLink to="/costs">Стоимость</NavLink>
         </nav>
         <div className="spacer" />
         {tenants.length > 0 && (
